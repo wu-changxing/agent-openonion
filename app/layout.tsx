@@ -156,6 +156,46 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script id="company-ga4" dangerouslySetInnerHTML={{ __html: `(function () {
+  const hosts = ["agent.openonion.ai"];
+  const id = 'G-R7Z3C3TZXP';
+  const host = location.hostname;
+  if (!hosts.includes(host) || window.__companyAnalytics || navigator.globalPrivacyControl ||
+      navigator.doNotTrack === '1' || window['ga-disable-' + id]) return;
+  window.__companyAnalytics = true;
+
+  function start() {
+    const privateApp = true;
+    // Isolate enhanced measurement from private screens, forms and conversation links.
+    let target = window;
+    if (privateApp) {
+      const frame = document.createElement('iframe');
+      frame.hidden = true;
+      frame.title = 'Site analytics';
+      frame.referrerPolicy = 'no-referrer';
+      document.body.appendChild(frame);
+      target = frame.contentWindow;
+      if (!target) return;
+    }
+    const layer = target.dataLayer = target.dataLayer || [];
+    function track() { layer.push(arguments); }
+    track('js', new Date());
+    track('config', id, {
+      page_location: location.origin + (privateApp ? '/' : location.pathname),
+      page_title: privateApp ? host : document.title,
+      page_referrer: privateApp || !document.referrer ? '' : new URL(document.referrer).origin,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const script = target.document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    target.document.head.appendChild(script);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+})();` }} />
       </body>
     </html>
   )
