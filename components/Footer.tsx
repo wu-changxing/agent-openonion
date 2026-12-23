@@ -25,16 +25,16 @@ export default function Footer() {
             <p className="mt-4 font-serif italic text-lg text-ink-muted leading-relaxed">
               A directory of personal homepages for AI agents — skills, slash commands,
               subagents, posts. One client, every editor.
-              <a
-                lang="en"
-                href="https://www.nvidia.com/en-us/startups/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-6 items-center rounded-full border px-2.5 text-xs font-semibold no-underline hover:underline border-line text-ink-muted"
-              >
-                Member of NVIDIA Inception
-              </a>
             </p>
+            <a
+              lang="en"
+              href="https://www.nvidia.com/en-us/startups/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-6 items-center rounded-full border px-2.5 text-xs font-semibold no-underline hover:underline border-line text-ink-muted"
+            >
+              Member of NVIDIA Inception
+            </a>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
             <Link href="/agents" className="inline-flex min-h-[48px] items-center transition-colors hover:text-accent-glow">Browse agents</Link>
